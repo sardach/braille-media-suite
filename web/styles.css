@@ -1,0 +1,229 @@
+:root {
+  --bg: #0a1117;
+  --panel: #101b24;
+  --panel-2: #162734;
+  --line: #28404f;
+  --text: #eef5f9;
+  --muted: #a7bcc9;
+  --accent: #e99b44;
+  --ok: #6ad8a4;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+}
+
+body {
+  color: var(--text);
+  font-family: "IBM Plex Sans", "Segoe UI", sans-serif;
+  background:
+    radial-gradient(1200px 700px at 86% -20%, #3a2715 0%, transparent 60%),
+    radial-gradient(1000px 620px at -20% 30%, #10202c 0%, transparent 58%),
+    var(--bg);
+}
+
+.app {
+  min-height: 100%;
+  display: grid;
+  grid-template-rows: auto auto auto 1fr;
+  gap: 12px;
+  padding: 12px;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: color-mix(in oklab, var(--panel) 92%, black);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 10px 12px;
+}
+
+.topbar h1 {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.topbar p {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+.top-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.controls {
+  display: grid;
+  gap: 10px;
+  background: color-mix(in oklab, var(--panel) 94%, black);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 10px;
+}
+
+.field {
+  display: grid;
+  gap: 4px;
+}
+
+.field span {
+  color: var(--muted);
+  font-size: 0.77rem;
+}
+
+.file {
+  width: 100%;
+}
+
+.grid4 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(120px, 1fr));
+  gap: 8px;
+}
+
+.checks {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(120px, 1fr));
+  gap: 6px;
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
+}
+
+.profiles {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto auto;
+  gap: 8px;
+  align-items: end;
+}
+
+.actions {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(110px, 1fr));
+  gap: 8px;
+}
+
+input,
+select,
+button {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--panel-2);
+  color: var(--text);
+  font: inherit;
+  padding: 8px;
+}
+
+input[type="checkbox"] {
+  width: auto;
+  accent-color: var(--accent);
+}
+
+button {
+  cursor: pointer;
+  transition: border-color .12s ease, transform .08s ease;
+}
+
+button:hover {
+  border-color: color-mix(in oklab, var(--accent) 45%, var(--line));
+}
+
+button:active {
+  transform: translateY(1px);
+}
+
+.status {
+  background: color-mix(in oklab, var(--panel) 92%, black);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 8px 10px;
+  font-size: 0.9rem;
+}
+
+.sep {
+  color: var(--muted);
+  margin: 0 8px;
+}
+
+.viewer-wrap {
+  position: relative;
+  min-height: 0;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #030608;
+  overflow: auto;
+  padding: 10px;
+}
+
+.viewer {
+  margin: 0;
+  min-height: 100%;
+  color: #f5f9fc;
+  font-family: "Iosevka Term", "Cascadia Mono", "Noto Sans Mono", monospace;
+  font-size: 14px;
+  line-height: 1.05;
+  white-space: pre;
+}
+
+.subtitle-overlay {
+  position: sticky;
+  left: 0;
+  bottom: 0;
+  margin-top: 8px;
+  padding: 8px;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  background: color-mix(in oklab, #000 82%, #16384a);
+  color: #ffffff;
+  min-height: 1.8em;
+}
+
+.subtitle-overlay.active {
+  border: 1px solid color-mix(in oklab, var(--ok) 45%, #274650);
+}
+
+@media (max-width: 980px) {
+  .grid4,
+  .checks,
+  .actions {
+    grid-template-columns: repeat(2, minmax(120px, 1fr));
+  }
+
+  .profiles {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .topbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .top-actions,
+  .grid4,
+  .checks,
+  .actions,
+  .profiles {
+    grid-template-columns: 1fr;
+    display: grid;
+  }
+}

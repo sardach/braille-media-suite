@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "braille-media-suite"
+version = "0.1.0"
+description = "Commercial-grade free braille media viewer for terminal and web"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "AGPL-3.0-or-later"}
+authors = [
+  {name = "Braille Media Contributors"}
+]
+dependencies = [
+  "numpy>=1.26.0",
+  "opencv-python>=4.10.0",
+  "Pillow>=10.0.0",
+]
+
+[project.optional-dependencies]
+audio = [
+  "pyttsx3>=2.90",
+]
+dev = [
+  "pytest>=8.0.0",
+]
+
+[project.scripts]
+braille-media = "braille_media.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]

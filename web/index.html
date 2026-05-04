@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Braille Media Suite - Web</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div>
+        <h1>Braille Media Suite</h1>
+        <p>Visor local imagen/video en Braille con audio, subtítulos y perfiles</p>
+      </div>
+      <div class="top-actions">
+        <button id="copyBtn" type="button">Copiar TXT</button>
+        <button id="downloadTxtBtn" type="button">Guardar TXT</button>
+        <button id="capturePngBtn" type="button">Capturar PNG</button>
+      </div>
+    </header>
+
+    <section class="controls">
+      <label class="field file">
+        <span>Media (imagen/video)</span>
+        <input id="fileInput" type="file" accept="image/*,video/*" />
+      </label>
+
+      <label class="field file">
+        <span>Subtítulos (SRT/VTT)</span>
+        <input id="subtitleInput" type="file" accept=".srt,.vtt,text/plain" />
+      </label>
+
+      <div class="grid4">
+        <label class="field">
+          <span>Ancho Braille (celdas)</span>
+          <input id="widthInput" type="number" min="20" max="800" value="220" />
+        </label>
+
+        <label class="field">
+          <span>Umbral (0-255)</span>
+          <input id="thresholdInput" type="number" min="0" max="255" value="150" />
+        </label>
+
+        <label class="field">
+          <span>FPS render</span>
+          <input id="fpsInput" type="number" min="1" max="60" value="24" />
+        </label>
+
+        <label class="field">
+          <span>Audio video</span>
+          <input id="videoVolumeInput" type="range" min="0" max="1" step="0.01" value="1" />
+        </label>
+
+        <label class="field">
+          <span>Tamaño Braille (px)</span>
+          <input id="fontSizeInput" type="number" min="10" max="32" value="14" />
+        </label>
+      </div>
+
+      <div class="checks">
+        <label class="check"><input id="invertCheck" type="checkbox" /><span>Invertir</span></label>
+        <label class="check"><input id="loopCheck" type="checkbox" checked /><span>Loop</span></label>
+        <label class="check"><input id="autoplayCheck" type="checkbox" checked /><span>Auto-play</span></label>
+        <label class="check"><input id="videoMuteCheck" type="checkbox" /><span>Silenciar video</span></label>
+        <label class="check"><input id="ttsEnableCheck" type="checkbox" checked /><span>TTS habilitado</span></label>
+        <label class="check"><input id="ttsSubtitleCheck" type="checkbox" checked /><span>Leer subtítulos</span></label>
+        <label class="check"><input id="ttsStatusCheck" type="checkbox" /><span>Leer estados</span></label>
+      </div>
+
+      <div class="grid4">
+        <label class="field">
+          <span>Voz TTS</span>
+          <select id="voiceSelect"></select>
+        </label>
+
+        <label class="field">
+          <span>Velocidad TTS</span>
+          <input id="ttsRateInput" type="range" min="0.5" max="2" step="0.05" value="1" />
+        </label>
+
+        <label class="field">
+          <span>Tono TTS</span>
+          <input id="ttsPitchInput" type="range" min="0" max="2" step="0.05" value="1" />
+        </label>
+
+        <label class="field">
+          <span>Volumen TTS</span>
+          <input id="ttsVolumeInput" type="range" min="0" max="1" step="0.05" value="1" />
+        </label>
+      </div>
+
+      <div class="actions">
+        <button id="autoHdBtn" type="button">Auto HD</button>
+        <button id="renderBtn" type="button">Render frame</button>
+        <button id="playBtn" type="button">Play</button>
+        <button id="pauseBtn" type="button">Pause</button>
+        <button id="speakNowBtn" type="button">Probar voz</button>
+      </div>
+
+      <div class="profiles">
+        <label class="field">
+          <span>Perfil</span>
+          <select id="profileSelect"></select>
+        </label>
+        <input id="profileNameInput" type="text" placeholder="nuevo-perfil" />
+        <button id="saveProfileBtn" type="button">Guardar perfil</button>
+        <button id="deleteProfileBtn" type="button">Eliminar perfil</button>
+      </div>
+    </section>
+
+    <section class="status">
+      <strong>Estado:</strong> <span id="statusText">Sin archivo cargado</span>
+      <span class="sep">|</span>
+      <strong>Subtítulos:</strong> <span id="subtitleStatus">No cargados</span>
+      <span class="sep">|</span>
+      <strong>Atajos:</strong> <span>Espacio play/pause, flecha izq/der seek, V hablar subtítulo, P PNG</span>
+    </section>
+
+    <section id="viewerWrap" class="viewer-wrap">
+      <pre id="output" class="viewer"></pre>
+      <div id="subtitleOverlay" class="subtitle-overlay"></div>
+    </section>
+  </main>
+
+  <video id="videoEl" playsinline hidden></video>
+  <canvas id="workCanvas" hidden></canvas>
+
+  <script src="app.js"></script>
+</body>
+</html>
